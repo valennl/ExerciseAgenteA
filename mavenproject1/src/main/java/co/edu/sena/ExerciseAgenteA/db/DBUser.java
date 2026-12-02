@@ -25,8 +25,8 @@ public class DBUser extends DBConnection {
     public void insert(User user)
     {
         try {
-            connect();
-            String sql = "insert user into document = ? where id = ?";
+            connect();            
+            String sql = "insert into user values (null, ?,?,?,?,?,?)";
             PreparedStatement ps = connection.prepareStatement(sql);
             ps.setLong(1, user.getDocument());
             ps.setString(2, user.getFullname());
@@ -35,7 +35,7 @@ public class DBUser extends DBConnection {
             ps.setInt(5, user.getRole().getId());
             ps.setString(6, user.getStatus());
             ps.executeUpdate();
-            ps.close();
+            ps.close();            
         } catch (SQLException e) {
             MessageUtils.getInstance().showError("Error al insertar el usuario " + e.getMessage());
         }
@@ -47,9 +47,9 @@ public class DBUser extends DBConnection {
     public void update(User user)
     {
         try {
-            connect();
-            String sql = "update user set document = ?, fullname =?, email=?, password =? " +
-                    "status = ?,role_id = ? where id = ?";
+            connect();            
+            String sql = "update user set document = ?, fullname = ?, email = ?, password = ?, " +
+                                            "status = ?, role_id = ? where id = ?";
             PreparedStatement ps = connection.prepareStatement(sql);
             int position = 0;
             ps.setLong(++position, user.getDocument());
@@ -58,9 +58,9 @@ public class DBUser extends DBConnection {
             ps.setString(++position, user.getPassword());
             ps.setString(++position, user.getStatus());
             ps.setInt(++position, user.getRole().getId());
-            ps.setInt(++position, user.getId());
+            ps.setInt(++position, user.getId());            
             ps.executeUpdate();
-            ps.close();
+            ps.close();            
         } catch (SQLException e) {
             MessageUtils.getInstance().showError("Error al modificar el usuario " + e.getMessage());
         }
@@ -73,14 +73,14 @@ public class DBUser extends DBConnection {
     public void delete(int id)
     {
         try {
-            connect();
-            String sql = "delete from user where where id = ?";
-            PreparedStatement ps = connection.prepareStatement(sql);
+            connect();            
+            String sql = "delete from user where id = ?";
+            PreparedStatement ps = connection.prepareStatement(sql);            
             ps.setInt(1, id);
             ps.executeUpdate();
-            ps.close();
+            ps.close();            
         } catch (SQLException e) {
-            MessageUtils.getInstance().showError("Error al eliminar el galpon " + e.getMessage());
+            MessageUtils.getInstance().showError("Error al eliminar el usuario " + e.getMessage());
         }
         finally
         {
@@ -93,7 +93,7 @@ public class DBUser extends DBConnection {
         List<User> result = new ArrayList<>();
         try {
             connect();
-            String query = "select * from user, role where user.role id = role.id";
+            String query = "select * from user, role where user.role_id = role.id";
             statment = connection.createStatement();
             ResultSet resultSet = statment.executeQuery(query);
             
@@ -116,7 +116,7 @@ public class DBUser extends DBConnection {
             resultSet.close();
             
         } catch (SQLException e) {
-            MessageUtils.getInstance().showError("Error al consultar las líneas " + e.getMessage());
+            MessageUtils.getInstance().showError("Error al consultar los usuarios " + e.getMessage());
         }
         finally
         {
@@ -132,32 +132,29 @@ public class DBUser extends DBConnection {
         User user = null;
         try {
             connect();
-            String query = "select * from user, role where user.role_id = role.id";
+            String query = "select * from user, role where user.id = ? and user.role_id = role.id";
             PreparedStatement ps = connection.prepareCall(query);
             ps.setInt(1, id);
-            ResultSet resultSet = ps.executeQuery(query);
+            ResultSet resultSet = ps.executeQuery();
             
             if(resultSet.next())
             {
                 //FK
-                Role role = new Role(resultSet.getInt(8), resultSet.getString("name"));
-                
-                user = new User ();
+                Role role = new Role(resultSet.getInt(8), resultSet.getString("name"));                
+                user = new User();
                 user.setId(resultSet.getInt("id"));
-                user.setDocument(resultSet.getLong("document"));
-                user.setFullname(resultSet.getString("fullname"));
-                user.setEmail(resultSet.getString("email"));
-                user.setPassword(resultSet.getString("password"));
-                user.setStatus(resultSet.getString("status"));
-                user.setRole(role);
+                user.setDocument(resultSet.getLong("document")); 
+                user.setFullname(resultSet.getString("fullname"));        
+                user.setEmail(resultSet.getString("email")); 
+                user.setPassword(resultSet.getString("password")); 
+                user.setStatus(resultSet.getString("status")); 
+                user.setRole(role);                
             }
             
             resultSet.close();
-            ps.close();
-            
-            
+            ps.close();            
         } catch (SQLException e) {
-            MessageUtils.getInstance().showError("Error al consultar los usuarios" + e.getMessage());
+            MessageUtils.getInstance().showError("Error al consultar el usuario " + e.getMessage());
         }
         finally
         {
