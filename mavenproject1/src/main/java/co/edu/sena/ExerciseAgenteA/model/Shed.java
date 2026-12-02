@@ -17,6 +17,12 @@ public class Shed {
     
     public Shed() {
     }
+    
+    public Shed(int id, int number, String status) {
+        this.id = id;
+        this.number = number;
+        this.status = status;
+    }
 
     public int getId() {
         return id;
@@ -24,13 +30,7 @@ public class Shed {
 
     public void setId(int id) {
         this.id = id;
-    }
-
-    public Shed(int id, int number, String status) {
-        this.id = id;
-        this.number = number;
-        this.status = status;
-    }
+    } 
 
     public int getNumber() {
         return number;
