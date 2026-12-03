@@ -22,7 +22,7 @@ public class LineController implements ILineController {
     public void insert(Line line) throws Exception {
         if (line == null)
         {
-            throw new Exception("El galpon esta vacio");
+            throw new Exception("La linea esta vacia");
         }
         if("".equals(line.getName()))
         {
@@ -36,7 +36,7 @@ public class LineController implements ILineController {
     public void update(Line line) throws Exception {
         if (line == null)
         {
-            throw new Exception("El galpon esta vacio");
+            throw new Exception("La linea esta vacia");
         }
         if(line.getId() == 0)
         {
@@ -44,7 +44,7 @@ public class LineController implements ILineController {
         }
         if("".equals(line.getName()))
         {
-            throw new Exception("El estado es obligatorio");
+            throw new Exception("El nombre es obligatorio");
         }
         
         //verificar existencia del galpon a actualizar 
@@ -52,7 +52,7 @@ public class LineController implements ILineController {
         
         if(lineExist == null)
         {
-            throw new Exception("No existe el registro a actualizar");
+            throw new Exception("No existe la linea a actualizar");
         }
         
         dbline.update(line);
@@ -95,7 +95,7 @@ public class LineController implements ILineController {
 
     @Override
     public List<Line> findAll() throws Exception {
-        return (List<Line>) dbline.find(0);
+        return dbline.findAll();
     }
     
 }

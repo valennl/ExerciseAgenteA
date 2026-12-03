@@ -103,10 +103,7 @@ public class DBLine extends DBConnection{
         
         return result;
     }
-    
-    
-    
-    
+     
     public Line find(int id)
     {
         
@@ -128,7 +125,7 @@ public class DBLine extends DBConnection{
             
             
         } catch (SQLException e) {
-            MessageUtils.getInstance().showError("Error al consultar las lineas" + e.getMessage());
+            MessageUtils.getInstance().showError("Error al consultar las lineas " + e.getMessage());
         }
         finally
         {

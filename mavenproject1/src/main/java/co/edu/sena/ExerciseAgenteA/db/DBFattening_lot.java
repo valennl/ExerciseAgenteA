@@ -96,19 +96,19 @@ public class DBFattening_lot extends DBConnection {
         List<Fattening_lot> result = new ArrayList<>();
         try {
             connect();
-            String query = "select * from fattening_lot, line where fattening_lot.line_id = line.id "
-                    + "select * from fattening_lot, shed where fattening_lot.shed_id = shed_id";
+            String query = "select * from fattening_lot, line, shed where fattening_lot.line_id = line.id and shed.id = fattening_lot.shed_id;";
             statment = connection.createStatement();
             ResultSet resultSet = statment.executeQuery(query);
             
             while(resultSet.next())
             {
                 //FK
-                Line line = new Line(resultSet.getInt(8), resultSet.getString("name"));
-                Shed shed = new Shed(resultSet.getInt(9), resultSet.getInt("numbr"));
+                Line line = new Line(resultSet.getInt(10), resultSet.getString("name"));
+                Shed shed = new Shed(resultSet.getInt(12), resultSet.getInt(13), resultSet.getString("status"));
                 
-                Fattening_lot fattening_lot = new Fattening_lot ();
+                Fattening_lot fattening_lot = new Fattening_lot();
                 fattening_lot.setId(resultSet.getInt("id"));
+                fattening_lot.setBirthdate(resultSet.getString("birthdate"));
                 fattening_lot.setLot_code(resultSet.getString("lot_code"));
                 fattening_lot.setDensity(resultSet.getInt("density"));
                 fattening_lot.setInitial_number(resultSet.getInt("initial_number"));
@@ -138,7 +138,7 @@ public class DBFattening_lot extends DBConnection {
         Fattening_lot fattening_lot = null;
         try {
             connect();
-            String query = "select * from user, role where fattening_lot.id = ? and fattening_lot.line_id = line.id and fattening_lot.shed.id = shed_id";
+            String query = "select * from fattening_lot, line, shed WHERE shed.id = fattening_lot.shed_id AND line.id = fattening_lot.line_id = ?";
             PreparedStatement ps = connection.prepareCall(query);
             ps.setInt(1, id);
             ResultSet resultSet = ps.executeQuery();
@@ -147,23 +147,24 @@ public class DBFattening_lot extends DBConnection {
             {
                 //FK
                 Line line = new Line(resultSet.getInt(8), resultSet.getString("name"));
-                Shed shed = new Shed(resultSet.getInt(8), resultSet.getString("status"));                 
+                Shed shed = new Shed(resultSet.getInt(9), resultSet.getInt(12), resultSet.getString("status"));                 
                 
-                fattening_lot = new Fattening_lot ();
+                fattening_lot = new Fattening_lot();
                 fattening_lot.setId(resultSet.getInt("id"));
                 fattening_lot.setLot_code(resultSet.getString("lot_code"));
+                fattening_lot.setBirthdate(resultSet.getString("birthdate"));
                 fattening_lot.setDensity(resultSet.getInt("density"));
                 fattening_lot.setInitial_number(resultSet.getInt("initial_number"));
                 fattening_lot.setFinal_number(resultSet.getInt("final_number"));
                 fattening_lot.setInitial_weight(resultSet.getDouble("initial_weight"));
                 fattening_lot.setLine(line);
-                fattening_lot.setShed(shed);           
+                fattening_lot.setShed(shed); 
             }
             
             resultSet.close();
             ps.close();            
         } catch (SQLException e) {
-            MessageUtils.getInstance().showError("Error al consultar el usuario " + e.getMessage());
+            MessageUtils.getInstance().showError("Error al consultar el lote " + e.getMessage());
         }
         finally
         {

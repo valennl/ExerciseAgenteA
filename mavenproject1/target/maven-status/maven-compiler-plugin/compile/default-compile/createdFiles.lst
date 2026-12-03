@@ -1,6 +1,8 @@
 co\edu\sena\ExerciseAgenteA\views\JFrameLine.class
+co\edu\sena\ExerciseAgenteA\controller\Fattening_lotController.class
 co\edu\sena\ExerciseAgenteA\Utils\MessageUtils.class
 co\edu\sena\ExerciseAgenteA\controller\RoleController.class
+co\edu\sena\ExerciseAgenteA\db\DBFattening_lot.class
 co\edu\sena\ExerciseAgenteA\db\DBUser.class
 co\edu\sena\ExerciseAgenteA\db\DBLine.class
 co\edu\sena\ExerciseAgenteA\model\Role.class
@@ -11,8 +13,11 @@ co\edu\sena\ExerciseAgenteA\views\JFrameShed$1.class
 co\edu\sena\ExerciseAgenteA\db\DBConnection.class
 co\edu\sena\ExerciseAgenteA\controller\ShedController.class
 co\edu\sena\ExerciseAgenteA\views\JFrameUser.class
+co\edu\sena\ExerciseAgenteA\model\Fattening_lot.class
 co\edu\sena\ExerciseAgenteA\controller\LineController.class
+co\edu\sena\ExerciseAgenteA\views\JFrameFattening_lot.class
 co\edu\sena\ExerciseAgenteA\model\Shed.class
+co\edu\sena\ExerciseAgenteA\controller\IFattening_lotController.class
 co\edu\sena\ExerciseAgenteA\model\User.class
 co\edu\sena\ExerciseAgenteA\Data\DataStore.class
 co\edu\sena\ExerciseAgenteA\controller\IShedController.class
@@ -21,6 +26,7 @@ co\edu\sena\ExerciseAgenteA\controller\UserController.class
 co\edu\sena\ExerciseAgenteA\views\JFrameShed.class
 co\edu\sena\ExerciseAgenteA\controller\IUserController.class
 co\edu\sena\ExerciseAgenteA\model\Line.class
+co\edu\sena\ExerciseAgenteA\views\JFrameFattening_lot$1.class
 co\edu\sena\ExerciseAgenteA\db\DBShed.class
 co\edu\sena\ExerciseAgenteA\controller\IRoleController.class
 co\edu\sena\ExerciseAgenteA\views\JFrameLine$1.class
