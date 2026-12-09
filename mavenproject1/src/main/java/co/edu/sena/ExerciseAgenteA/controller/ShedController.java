@@ -4,9 +4,10 @@
  */
 package co.edu.sena.ExerciseAgenteA.controller;
 
-import co.edu.sena.ExerciseAgenteA.Data.DataStore;
-import co.edu.sena.ExerciseAgenteA.db.DBShed;
+
+
 import co.edu.sena.ExerciseAgenteA.model.Shed;
+import co.edu.sena.ExerciseAgenteA.persistence.ShedFacade;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -17,7 +18,7 @@ import java.util.List;
  */
 public class ShedController implements IShedController{
     
-    private DBShed dbshed = new DBShed();
+    private ShedFacade shedFacade = new ShedFacade();
 
 
     @Override
@@ -35,7 +36,7 @@ public class ShedController implements IShedController{
             throw new Exception("El estado es obligatorio");
         }
         
-        dbshed.insert(shed);
+        shedFacade.create(shed);
     }
 
     @Override
@@ -60,7 +61,7 @@ public class ShedController implements IShedController{
                 throw new Exception("No existe el registro a actualizar");   
             }
         
-            dbshed.update(shed);
+            shedFacade.edit(shed);
          
     }
 
@@ -78,7 +79,7 @@ public class ShedController implements IShedController{
                 throw new Exception("No existe el registro a actualizar");   
             }
         
-            dbshed.delete(id);
+            shedFacade.remove(shedExist);
     }
 
     @Override
@@ -89,12 +90,12 @@ public class ShedController implements IShedController{
         }
             
         
-        return dbshed.find(id);
+        return shedFacade.find(id);
     }
 
     @Override
     public List<Shed> findAll() throws Exception {
-        return dbshed.findAll();
+        return shedFacade.findAll();
     }
     
 }

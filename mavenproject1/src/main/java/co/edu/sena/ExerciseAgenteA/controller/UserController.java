@@ -4,11 +4,10 @@
  */
 package co.edu.sena.ExerciseAgenteA.controller;
 
-import co.edu.sena.ExerciseAgenteA.model.Line;
+
 import java.util.List;
-import co.edu.sena.ExerciseAgenteA.Data.DataStore;
-import co.edu.sena.ExerciseAgenteA.db.DBUser;
 import co.edu.sena.ExerciseAgenteA.model.User;
+import co.edu.sena.ExerciseAgenteA.persistence.UserFacade;
 
 /**
  * Fecha: 29/10/2026
@@ -16,7 +15,7 @@ import co.edu.sena.ExerciseAgenteA.model.User;
  * Objetivo: Controler usuario
  */
 public class UserController implements IUserController {
-    private DBUser dbuser = new DBUser();
+    private UserFacade userFacade = new UserFacade();
 
     @Override
     public void insert(User user) throws Exception {
@@ -42,12 +41,12 @@ public class UserController implements IUserController {
         {
             throw new Exception("La contraseña es obligatoria");
         }
-        if(user.getRole() == null)
+        if(user.getRoleId() == null)
         {
             throw new Exception("El rol es obligatorio");
         }
         
-        dbuser.insert(user);
+        userFacade.create(user);
     }
 
     @Override
@@ -74,7 +73,7 @@ public class UserController implements IUserController {
         {
             throw new Exception("La contraseña es obligatoria");
         }
-        if(user.getRole() == null)
+        if(user.getRoleId() == null)
         {
             throw new Exception("El rol es obligatorio");
         }
@@ -86,7 +85,7 @@ public class UserController implements IUserController {
             throw new Exception("No existe el registro a actualizar");
         }
         
-        dbuser.update(user);
+        userFacade.edit(user);
     }
 
     @Override
@@ -103,7 +102,7 @@ public class UserController implements IUserController {
             throw new Exception("No existe el registro a actualizar");
         }
         
-        dbuser.delete(id);
+        userFacade.remove(userExist);
     }
 
     @Override
@@ -114,12 +113,12 @@ public class UserController implements IUserController {
         }
         
         
-        return dbuser.find(id);
+        return userFacade.find(id);
     }
 
     @Override
     public List<User> findAll() throws Exception {
-        return dbuser.findAll();
+        return userFacade.findAll();
     }
     
 }

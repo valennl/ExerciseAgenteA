@@ -6,8 +6,7 @@ package co.edu.sena.ExerciseAgenteA.controller;
 
 import co.edu.sena.ExerciseAgenteA.model.Line;
 import java.util.List;
-import co.edu.sena.ExerciseAgenteA.Data.DataStore;
-import co.edu.sena.ExerciseAgenteA.db.DBLine;
+import co.edu.sena.ExerciseAgenteA.persistence.LineFacade;
 
 /**
  * Fecha: 29/10/2026
@@ -15,8 +14,8 @@ import co.edu.sena.ExerciseAgenteA.db.DBLine;
  * Objetivo: Controler linea
  */
 public class LineController implements ILineController {
-    private DBLine dbline = new DBLine();
-    public static List<Line> lineList = DataStore.getLineList();
+    private LineFacade lineFacade = new LineFacade();
+   
 
     @Override
     public void insert(Line line) throws Exception {
@@ -29,7 +28,7 @@ public class LineController implements ILineController {
             throw new Exception("El estado es obligatorio");
         }
         
-        dbline.insert(line);
+        lineFacade.create(line);
     }
 
     @Override
@@ -55,7 +54,7 @@ public class LineController implements ILineController {
             throw new Exception("No existe la linea a actualizar");
         }
         
-        dbline.update(line);
+        lineFacade.edit(line);
     }
 
     @Override
@@ -66,21 +65,16 @@ public class LineController implements ILineController {
         }
         
         //verificar existencia del galpon a eliminar
-        boolean exists = false;
-        for (int i = 0; i < lineList.size(); i++) {
-             if(lineList.get(i).getId() == id)
-             {
-                 lineList.remove(i); //actualizar
-                 exists = true;
-                 break;
-             }
-        }
+        Line lineExist = find(id);
+            if(lineExist == null)
+            {
+                throw new Exception("No existe el registro a actualizar");   
+            }
         
-        if(!exists)
-        {
-            throw new Exception("El galpon no existe");
-        }
-    }
+            lineFacade.remove(lineExist);
+     }
+        
+    
 
     @Override
     public Line find(int id) throws Exception {
@@ -90,12 +84,12 @@ public class LineController implements ILineController {
         }
         
         
-        return dbline.find(id);
+        return lineFacade.find(id);
     }
 
     @Override
     public List<Line> findAll() throws Exception {
-        return dbline.findAll();
+        return lineFacade.findAll();
     }
     
 }

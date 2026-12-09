@@ -294,7 +294,7 @@ public class JFrameUser extends javax.swing.JFrame {
             user.setFullname(jTextFieldFullname.getText());
             user.setPassword(String.valueOf(jPasswordField1.getPassword()));
             user.setStatus(jComboBoxStatus.getSelectedItem().toString());
-            user.setRole((Role)jComboBoxRole.getSelectedItem());
+            user.setRoleId((Role)jComboBoxRole.getSelectedItem());
             
             UserController.insert(user);
             MessageUtils.getInstance().showInfo("El registro fue creado exitosamente");
@@ -339,7 +339,7 @@ public class JFrameUser extends javax.swing.JFrame {
                jTextFieldDocument.setText(String.valueOf(user.getDocument()));
                jTextFieldEmail.setText(user.getEmail());
                jTextFieldFullname.setText(user.getFullname());
-               jComboBoxRole.setSelectedItem(user.getRole().getId());
+               jComboBoxRole.setSelectedItem(user.getRoleId().getId());
                jComboBoxStatus.setSelectedItem(user.getStatus());
            } catch (Exception ex) {
                MessageUtils.getInstance().showError(ex.getMessage());
@@ -356,7 +356,7 @@ public class JFrameUser extends javax.swing.JFrame {
             user.setFullname(jTextFieldFullname.getText());
             user.setPassword(String.valueOf(jPasswordField1.getPassword()));
             user.setStatus(jComboBoxStatus.getSelectedItem().toString());
-            user.setRole((Role)jComboBoxRole.getSelectedItem());
+            user.setRoleId((Role)jComboBoxRole.getSelectedItem());
             
             UserController.update(user);
             MessageUtils.getInstance().showInfo("El registro fue creado exitosamente");

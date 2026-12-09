@@ -5,18 +5,18 @@
 package co.edu.sena.ExerciseAgenteA.controller;
 
 
-import co.edu.sena.ExerciseAgenteA.model.Fattening_lot;
+import co.edu.sena.ExerciseAgenteA.model.FatteningLot;
 import java.util.List;
 
 /**
  *
  * @author Aprendiz
  */
-public interface IFattening_lotController {
-    public void insert(Fattening_lot fattening_lot) throws Exception;
-    public void update (Fattening_lot fattening_lot) throws Exception;
+public interface IFatteningLotController {
+    public void insert(FatteningLot fatteningLot) throws Exception;
+    public void update (FatteningLot fatteningLot) throws Exception;
     public void delete (int id) throws Exception;
-    public Fattening_lot find(int id) throws Exception;
-    public List<Fattening_lot> findAll() throws Exception;
+    public FatteningLot find(int id) throws Exception;
+    public List<FatteningLot> findAll() throws Exception;
 }
 

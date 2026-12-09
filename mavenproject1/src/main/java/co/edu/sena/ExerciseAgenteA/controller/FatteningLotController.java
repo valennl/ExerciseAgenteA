@@ -4,11 +4,10 @@
  */
 package co.edu.sena.ExerciseAgenteA.controller;
 
-import co.edu.sena.ExerciseAgenteA.model.Line;
 import java.util.List;
-import co.edu.sena.ExerciseAgenteA.Data.DataStore;
-import co.edu.sena.ExerciseAgenteA.db.DBFattening_lot;
-import co.edu.sena.ExerciseAgenteA.model.Fattening_lot;
+import co.edu.sena.ExerciseAgenteA.model.FatteningLot;
+import co.edu.sena.ExerciseAgenteA.persistence.FatteningLotFacade;
+import java.math.BigDecimal;
 
 
 /**
@@ -16,104 +15,104 @@ import co.edu.sena.ExerciseAgenteA.model.Fattening_lot;
  * @author: Nicolas Valencia
  * Objetivo: Controler usuario
  */
-public class Fattening_lotController implements IFattening_lotController {
+public class FatteningLotController implements IFatteningLotController {
     
-    private DBFattening_lot dBFattening_lot = new DBFattening_lot();
+    private FatteningLotFacade fatteningLotFacade = new FatteningLotFacade();
 
     @Override
-    public void insert(Fattening_lot fattening_lot) throws Exception {
-        if (fattening_lot == null)
+    public void insert(FatteningLot fatteningLot) throws Exception {
+        if (fatteningLot == null)
         {
             throw new Exception("El lote de engorde esta vacio");
         }
         
-        if("".equals(fattening_lot.getLot_code()))
+        if("".equals(fatteningLot.getLotCode()))
         {
             throw new Exception("El codigo del lote es obligiatorio");
         }
         
-        if("".equals(fattening_lot.getBirthdate()))
+        if(fatteningLot.getBirthdate() == null)
         {
             throw new Exception("La fecha de nacimiento es obligatoria");
         }
-        if("".equals(fattening_lot.getDensity()))
+        if(fatteningLot.getDensity() == 0)
         {
             throw new Exception("La densidad es obligatoria");
         }
-        if("".equals(fattening_lot.getInitial_number()))
+        if(fatteningLot.getInitialNumber() == 0)
         {
             throw new Exception("El numero inicial es obligatorio");
         }
-        if("".equals(fattening_lot.getFinal_number()))
+        if(fatteningLot.getFinalNumber() > fatteningLot.getInitialNumber())
         {
-            throw new Exception("El numero final es obligatorio");
+            throw new Exception("El numero final no puede ser mayor al numero inicial");
         }
-        if("".equals(fattening_lot.getInitial_weight()))
+        if(fatteningLot.getInitialWeight() == BigDecimal.ZERO)
         {
             throw new Exception("El peso inicial es obligatorio");
         }
-        if(fattening_lot.getLine() == null)
+        if(fatteningLot.getLineId() == null)
         {
             throw new Exception("El id de la linea es obligatorio");
         }
-        if(fattening_lot.getShed()== null)
+        if(fatteningLot.getShedId()== null)
         {
             throw new Exception("El id del galpon es obligatorio");
         }
         
         
-        dBFattening_lot.insert(fattening_lot);
+        fatteningLotFacade.create(fatteningLot);
     }
 
     @Override
-    public void update(Fattening_lot fattening_lot) throws Exception {
-        if (fattening_lot == null)
+    public void update(FatteningLot fatteningLot) throws Exception {
+        if (fatteningLot == null)
         {
             throw new Exception("El lote de engorde esta vacio");
         }
         
-        if("".equals(fattening_lot.getLot_code()))
+        if("".equals(fatteningLot.getLotCode()))
         {
             throw new Exception("El codigo del lote es obligiatorio");
         }
         
-        if("".equals(fattening_lot.getBirthdate()))
+        if(fatteningLot.getBirthdate() == null)
         {
             throw new Exception("La fecha de nacimiento es obligatoria");
         }
-        if("".equals(fattening_lot.getDensity()))
+        if(fatteningLot.getDensity() == 0)
         {
             throw new Exception("La densidad es obligatoria");
         }
-        if("".equals(fattening_lot.getInitial_number()))
+        if(fatteningLot.getInitialNumber() == 0)
         {
             throw new Exception("El numero inicial es obligatorio");
         }
-        if("".equals(fattening_lot.getFinal_number()))
+        if(fatteningLot.getFinalNumber() > fatteningLot.getInitialNumber())
         {
-            throw new Exception("El numero final es obligatorio");
+            throw new Exception("El numero final no puede ser mayor al numero inicial");
         }
-        if("".equals(fattening_lot.getInitial_weight()))
+        if(fatteningLot.getInitialWeight() == BigDecimal.ZERO)
         {
             throw new Exception("El peso inicial es obligatorio");
         }
-        if(fattening_lot.getLine() == null)
+        if(fatteningLot.getLineId() == null)
         {
             throw new Exception("El id de la linea es obligatorio");
         }
-        if(fattening_lot.getShed()== null)
+        if(fatteningLot.getShedId()== null)
         {
             throw new Exception("El id del galpon es obligatorio");
         }
         
         //verificar existencia del galpon a actualizar 
-        Fattening_lot fattening_lotExist = find(fattening_lot.getId());
-        if(fattening_lotExist == null)
+        FatteningLot fatteningLotExist = find(fatteningLot.getId());
+        if(fatteningLotExist == null)
         {
             throw new Exception("No existe el lote a actualizar");
         }
         
-        dBFattening_lot.update(fattening_lot);
+        fatteningLotFacade.edit(fatteningLot);
     }
 
     @Override
@@ -124,29 +123,29 @@ public class Fattening_lotController implements IFattening_lotController {
         }
         
         //verificar existencia del galpon a eliminar
-        Fattening_lot fattening_lotExist = find(id);
-        if(fattening_lotExist == null)
+        FatteningLot fatteningLotExist = find(id);
+        if(fatteningLotExist == null)
         {
             throw new Exception("No existe el lote a eliminar");
         }
         
-        dBFattening_lot.delete(id);
+        fatteningLotFacade.remove(fatteningLotExist);
     }
 
     @Override
-    public Fattening_lot find(int id) throws Exception {
+    public FatteningLot find(int id) throws Exception {
         if(id == 0)
         {
             throw new Exception("El numero es obligatorio");
         }
         
         
-        return dBFattening_lot.find(id);
+        return fatteningLotFacade.find(id);
     }
 
     @Override
-    public List<Fattening_lot> findAll() throws Exception {
-        return dBFattening_lot.findAll();
+    public List<FatteningLot> findAll() throws Exception {
+        return fatteningLotFacade.findAll();
     }
     
 }
