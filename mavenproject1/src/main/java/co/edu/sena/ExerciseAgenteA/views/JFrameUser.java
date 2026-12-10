@@ -19,9 +19,9 @@ import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 
 /**
- * Fecha: 28/10/2026
+ * Fecha: 10/12/2026
  * @author Nicolas Valencia
- * Objetivo: vista galpon
+ * Objetivo: vista user
  */
 public class JFrameUser extends javax.swing.JFrame {
     
@@ -104,6 +104,14 @@ public class JFrameUser extends javax.swing.JFrame {
         jLabel6 = new javax.swing.JLabel();
         jComboBoxRole = new javax.swing.JComboBox<>();
         jPasswordField1 = new javax.swing.JPasswordField();
+        jMenuBar1 = new javax.swing.JMenuBar();
+        jMenuModels = new javax.swing.JMenu();
+        jMenuItemFatteningLot = new javax.swing.JMenuItem();
+        jMenuItemLine = new javax.swing.JMenuItem();
+        jMenuItemShed = new javax.swing.JMenuItem();
+        jMenuItemUser = new javax.swing.JMenuItem();
+        JMenuSession = new javax.swing.JMenu();
+        jMenuItemCloseSession = new javax.swing.JMenuItem();
 
         jTable1.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -119,7 +127,7 @@ public class JFrameUser extends javax.swing.JFrame {
         jScrollPane1.setViewportView(jTable1);
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setTitle("Galpon");
+        setTitle("Usuario");
 
         jLabelTitle.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabelTitle.setText("Usuario");
@@ -262,8 +270,38 @@ public class JFrameUser extends javax.swing.JFrame {
                         .addComponent(jButtonDelete)))
                 .addGap(27, 27, 27)
                 .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 256, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(44, Short.MAX_VALUE))
+                .addContainerGap(21, Short.MAX_VALUE))
         );
+
+        jMenuModels.setText("Modulos");
+
+        jMenuItemFatteningLot.setText("Lote engorde");
+        jMenuItemFatteningLot.addActionListener(this::jMenuItemFatteningLotActionPerformed);
+        jMenuModels.add(jMenuItemFatteningLot);
+
+        jMenuItemLine.setText("Linea");
+        jMenuItemLine.addActionListener(this::jMenuItemLineActionPerformed);
+        jMenuModels.add(jMenuItemLine);
+
+        jMenuItemShed.setText("Galpon");
+        jMenuItemShed.addActionListener(this::jMenuItemShedActionPerformed);
+        jMenuModels.add(jMenuItemShed);
+
+        jMenuItemUser.setText("Usuario");
+        jMenuItemUser.addActionListener(this::jMenuItemUserActionPerformed);
+        jMenuModels.add(jMenuItemUser);
+
+        jMenuBar1.add(jMenuModels);
+
+        JMenuSession.setText("Sesion");
+
+        jMenuItemCloseSession.setText("Cerrar sesion");
+        jMenuItemCloseSession.addActionListener(this::jMenuItemCloseSessionActionPerformed);
+        JMenuSession.add(jMenuItemCloseSession);
+
+        jMenuBar1.add(JMenuSession);
+
+        setJMenuBar(jMenuBar1);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -280,6 +318,7 @@ public class JFrameUser extends javax.swing.JFrame {
         );
 
         pack();
+        setLocationRelativeTo(null);
     }// </editor-fold>//GEN-END:initComponents
 
     private void jButtonCleanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonCleanActionPerformed
@@ -370,6 +409,41 @@ public class JFrameUser extends javax.swing.JFrame {
         }    
     }//GEN-LAST:event_jButtonUpdateActionPerformed
 
+    private void jMenuItemFatteningLotActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItemFatteningLotActionPerformed
+        JFrameFatteningLot newFatteningLot = new JFrameFatteningLot();
+        newFatteningLot.setLocationRelativeTo(this);
+        newFatteningLot.setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_jMenuItemFatteningLotActionPerformed
+
+    private void jMenuItemLineActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItemLineActionPerformed
+        JFrameLine newLine = new JFrameLine();
+        newLine.setLocationRelativeTo(this);
+        newLine.setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_jMenuItemLineActionPerformed
+
+    private void jMenuItemShedActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItemShedActionPerformed
+        JFrameShed newShed = new JFrameShed();
+        newShed.setLocationRelativeTo(this);
+        newShed.setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_jMenuItemShedActionPerformed
+
+    private void jMenuItemUserActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItemUserActionPerformed
+        JFrameUser newUser = new JFrameUser();
+        newUser.setLocationRelativeTo(this);
+        newUser.setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_jMenuItemUserActionPerformed
+
+    private void jMenuItemCloseSessionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItemCloseSessionActionPerformed
+        JFrameLogin newLogin = new JFrameLogin();
+        newLogin.setLocationRelativeTo(this);
+        newLogin.setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_jMenuItemCloseSessionActionPerformed
+
     
     public void clear()
     {
@@ -388,32 +462,10 @@ public class JFrameUser extends javax.swing.JFrame {
     
     
     
-    /**
-     * @param args the command line arguments
-     */
-    public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
 
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new JFrameUser().setVisible(true));
-    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JMenu JMenuSession;
     private javax.swing.JButton jButtonClean;
     private javax.swing.JButton jButtonDelete;
     private javax.swing.JButton jButtonInsert;
@@ -428,6 +480,13 @@ public class JFrameUser extends javax.swing.JFrame {
     private javax.swing.JLabel jLabelShedNumber;
     private javax.swing.JLabel jLabelShedStatus;
     private javax.swing.JLabel jLabelTitle;
+    private javax.swing.JMenuBar jMenuBar1;
+    private javax.swing.JMenuItem jMenuItemCloseSession;
+    private javax.swing.JMenuItem jMenuItemFatteningLot;
+    private javax.swing.JMenuItem jMenuItemLine;
+    private javax.swing.JMenuItem jMenuItemShed;
+    private javax.swing.JMenuItem jMenuItemUser;
+    private javax.swing.JMenu jMenuModels;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPasswordField jPasswordField1;
     private javax.swing.JScrollPane jScrollPane1;

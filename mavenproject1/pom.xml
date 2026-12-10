@@ -9,8 +9,12 @@
     <description>Ejemplo conexiones a bases de datos con JDBC</description>
     <developers>
         <developer>
-            <name>Nicolas Valencia</name>
-            <email>valencialeitonnicolas516@gmail.com</email>
+            <name>Nicolas Valencia Leiton</name>
+            <email>valencialeitonnicolas516@gmail.com</email>            
+        </developer>
+        <developer>
+            <name>Juan camilo lopez</name>
+            <email>camilitolopez2007@gmail.com</email>
         </developer>
     </developers>
     <properties>

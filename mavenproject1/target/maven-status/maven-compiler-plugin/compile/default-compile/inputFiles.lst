@@ -5,6 +5,7 @@ C:\Repos\ExerciseAgenteA\mavenproject1\src\main\java\co\edu\sena\ExerciseAgenteA
 C:\Repos\ExerciseAgenteA\mavenproject1\src\main\java\co\edu\sena\ExerciseAgenteA\controller\IShedController.java
 C:\Repos\ExerciseAgenteA\mavenproject1\src\main\java\co\edu\sena\ExerciseAgenteA\controller\IUserController.java
 C:\Repos\ExerciseAgenteA\mavenproject1\src\main\java\co\edu\sena\ExerciseAgenteA\controller\LineController.java
+C:\Repos\ExerciseAgenteA\mavenproject1\src\main\java\co\edu\sena\ExerciseAgenteA\controller\LoginController.java
 C:\Repos\ExerciseAgenteA\mavenproject1\src\main\java\co\edu\sena\ExerciseAgenteA\controller\RoleController.java
 C:\Repos\ExerciseAgenteA\mavenproject1\src\main\java\co\edu\sena\ExerciseAgenteA\controller\ShedController.java
 C:\Repos\ExerciseAgenteA\mavenproject1\src\main\java\co\edu\sena\ExerciseAgenteA\controller\UserController.java
@@ -22,7 +23,8 @@ C:\Repos\ExerciseAgenteA\mavenproject1\src\main\java\co\edu\sena\ExerciseAgenteA
 C:\Repos\ExerciseAgenteA\mavenproject1\src\main\java\co\edu\sena\ExerciseAgenteA\persistence\UserFacade.java
 C:\Repos\ExerciseAgenteA\mavenproject1\src\main\java\co\edu\sena\ExerciseAgenteA\Utils\ConvertUtils.java
 C:\Repos\ExerciseAgenteA\mavenproject1\src\main\java\co\edu\sena\ExerciseAgenteA\Utils\MessageUtils.java
-C:\Repos\ExerciseAgenteA\mavenproject1\src\main\java\co\edu\sena\ExerciseAgenteA\views\JFrameFattening_lot.java
+C:\Repos\ExerciseAgenteA\mavenproject1\src\main\java\co\edu\sena\ExerciseAgenteA\views\JFrameFatteningLot.java
 C:\Repos\ExerciseAgenteA\mavenproject1\src\main\java\co\edu\sena\ExerciseAgenteA\views\JFrameLine.java
+C:\Repos\ExerciseAgenteA\mavenproject1\src\main\java\co\edu\sena\ExerciseAgenteA\views\JFrameLogin.java
 C:\Repos\ExerciseAgenteA\mavenproject1\src\main\java\co\edu\sena\ExerciseAgenteA\views\JFrameShed.java
 C:\Repos\ExerciseAgenteA\mavenproject1\src\main\java\co\edu\sena\ExerciseAgenteA\views\JFrameUser.java
